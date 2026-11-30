@@ -1881,8 +1881,9 @@ button, input, select, textarea {
   padding-top: 2rem;
   border-top: 1px solid rgba(233, 221, 201, 0.15);
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
+  text-align: center;
   flex-wrap: wrap;
   gap: 1rem;
   font-size: 0.8rem;
