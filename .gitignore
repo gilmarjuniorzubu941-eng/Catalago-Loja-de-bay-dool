@@ -10,6 +10,13 @@ node_modules/
 dist/
 dist-ssr/
 
+# Arquivos sensíveis e credenciais
+.env
+.env.*
+*.key
+*.pem
+*.cert
+
 # Arquivos do sistema e IDE
 .DS_Store
 Thumbs.db
