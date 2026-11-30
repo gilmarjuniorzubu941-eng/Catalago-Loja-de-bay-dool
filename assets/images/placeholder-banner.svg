@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" height="100%">
+  <defs>
+    <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF7F2" />
+      <stop offset="45%" stop-color="#F5EFE6" />
+      <stop offset="75%" stop-color="#ECE1D2" />
+      <stop offset="100%" stop-color="#E2D4C0" />
+    </linearGradient>
+
+    <linearGradient id="silkShine" x1="0%" y1="0%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#C49A45" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#FAF7F2" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="goldHero" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B88E3E"/>
+      <stop offset="50%" stop-color="#E5C378"/>
+      <stop offset="100%" stop-color="#9E7728"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fundo Principal -->
+  <rect width="1600" height="900" fill="url(#heroBg)"/>
+
+  <!-- Ondulações Suaves de Cetim e Seda Dourada -->
+  <path d="M 0 0 C 400 300, 700 100, 1100 450 C 1300 600, 1500 400, 1600 500 L 1600 0 Z" fill="url(#silkShine)" opacity="0.7"/>
+  <path d="M 0 900 C 500 700, 800 850, 1200 650 C 1400 550, 1550 700, 1600 600 L 1600 900 Z" fill="#E9DDC9" opacity="0.35"/>
+
+  <!-- Linhas Orgânicas Douradas -->
+  <path d="M -50 450 C 400 350, 750 650, 1200 400 C 1450 250, 1580 320, 1650 300" fill="none" stroke="url(#goldHero)" stroke-width="1.8" opacity="0.4"/>
+  <path d="M -50 480 C 400 380, 750 680, 1200 430 C 1450 280, 1580 350, 1650 330" fill="none" stroke="url(#goldHero)" stroke-width="0.8" opacity="0.25" stroke-dasharray="6 8"/>
+
+  <!-- Quadro Editorial à Direita (Espaço para Fotografia Principal do Banner) -->
+  <g transform="translate(1020, 120)">
+    <!-- Sombra suave projetada -->
+    <rect x="15" y="15" width="460" height="660" rx="16" fill="#332B25" opacity="0.08"/>
+    
+    <!-- Moldura de luxo -->
+    <rect x="0" y="0" width="460" height="660" rx="16" fill="#FAF7F2" stroke="url(#goldHero)" stroke-width="2"/>
+    <rect x="15" y="15" width="430" height="630" rx="10" fill="#F8F3EC" stroke="#E9DDC9" stroke-width="1.2"/>
+    
+    <!-- Linhas e Cantos Dourados -->
+    <path d="M 25 45 L 25 25 L 45 25" fill="none" stroke="url(#goldHero)" stroke-width="2"/>
+    <path d="M 435 45 L 435 25 L 415 25" fill="none" stroke="url(#goldHero)" stroke-width="2"/>
+    <path d="M 25 615 L 25 635 L 45 635" fill="none" stroke="url(#goldHero)" stroke-width="2"/>
+    <path d="M 435 615 L 435 635 L 415 635" fill="none" stroke="url(#goldHero)" stroke-width="2"/>
+
+    <!-- Silhueta central artística de lingerie/moda íntima -->
+    <circle cx="230" cy="240" r="85" fill="#FAF7F2" stroke="url(#goldHero)" stroke-width="1.2"/>
+    <path d="M 230 190 C 215 190, 205 210, 205 230 C 205 255, 230 280, 230 295 C 230 280, 255 255, 255 230 C 255 210, 245 190, 230 190 Z" 
+          fill="none" stroke="url(#goldHero)" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="230" cy="225" r="4" fill="url(#goldHero)"/>
+
+    <!-- Tag -->
+    <rect x="150" y="70" width="160" height="28" rx="14" fill="#FAF7F2" stroke="url(#goldHero)" stroke-width="1"/>
+    <text x="230" y="88" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="10" font-weight="600" letter-spacing="2" fill="#C49A45">
+      EDITORIAL NURIÊ
+    </text>
+
+    <!-- Textos informativos no banner -->
+    <text x="230" y="380" text-anchor="middle" font-family="'Playfair Display', serif" font-size="24" font-weight="600" fill="#332B25">
+      Fotografia de Destaque
+    </text>
+    <text x="230" y="412" text-anchor="middle" font-family="'Playfair Display', serif" font-size="18" font-style="italic" fill="#C49A45">
+      Coleção Baby Dolls Premium
+    </text>
+
+    <line x1="150" y1="440" x2="310" y2="440" stroke="#E9DDC9" stroke-width="1"/>
+    <circle cx="230" cy="440" r="3" fill="url(#goldHero)"/>
+
+    <text x="230" y="480" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="12" fill="#75675C">
+      Espaço preparado para fotografia editorial
+    </text>
+    <text x="230" y="502" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="12" fill="#75675C">
+      ou banner temático da campanha.
+    </text>
+
+    <g transform="translate(230, 560)">
+      <rect x="-120" y="-18" width="240" height="36" rx="6" fill="#FAF7F2" stroke="#E9DDC9" stroke-width="1"/>
+      <text x="0" y="5" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="11" font-weight="500" letter-spacing="1" fill="#332B25">
+        ✦ EDITÁVEL NO PAINEL ADMIN ✦
+      </text>
+    </g>
+  </g>
+
+  <!-- Partículas sutis de brilho champagne -->
+  <circle cx="200" cy="180" r="2.5" fill="#C49A45" opacity="0.6"/>
+  <circle cx="340" cy="300" r="1.8" fill="#C49A45" opacity="0.5"/>
+  <circle cx="850" cy="220" r="2" fill="#C49A45" opacity="0.4"/>
+  <circle cx="920" cy="680" r="2.2" fill="#C49A45" opacity="0.5"/>
+  <circle cx="120" cy="740" r="3" fill="#C49A45" opacity="0.4"/>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad3" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FAF7F2" />
+      <stop offset="70%" stop-color="#EDE2D3" />
+      <stop offset="100%" stop-color="#DFD0BD" />
+    </linearGradient>
+    <linearGradient id="gold3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B38936" />
+      <stop offset="50%" stop-color="#DFBA6E" />
+      <stop offset="100%" stop-color="#9E7728" />
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#bgGrad3)" />
+  <rect x="25" y="25" width="550" height="750" fill="none" stroke="#E9DDC9" stroke-width="1.5" />
+  <rect x="35" y="35" width="530" height="730" fill="none" stroke="url(#gold3)" stroke-width="1" opacity="0.6" />
+
+  <circle cx="300" cy="300" r="105" fill="#FAF7F2" stroke="url(#gold3)" stroke-width="1.5" />
+
+  <g transform="translate(300, 290)">
+    <!-- Ícone de Caimento / Corpo / Manequim -->
+    <path d="M -30 -35 Q 0 -50 30 -35 Q 35 10 20 40 Q 0 50 -20 40 Q -35 10 -30 -35 Z" fill="none" stroke="url(#gold3)" stroke-width="2.5"/>
+    <path d="M -20 -15 Q 0 -5 20 -15" stroke="url(#gold3)" stroke-width="1.5" fill="none"/>
+    <path d="M -25 15 Q 0 25 25 15" stroke="url(#gold3)" stroke-width="1.5" fill="none"/>
+    <circle cx="0" cy="-25" r="3" fill="url(#gold3)"/>
+  </g>
+
+  <g transform="translate(300, 100)">
+    <rect x="-85" y="-16" width="170" height="32" rx="16" fill="#FAF7F2" stroke="url(#gold3)" stroke-width="1" />
+    <text x="0" y="4" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="10" font-weight="600" letter-spacing="2" fill="#C49A45">
+      CAIMENTO &amp; VESTIMENTA
+    </text>
+  </g>
+
+  <text x="300" y="480" text-anchor="middle" font-family="'Playfair Display', serif" font-size="22" font-weight="600" fill="#332B25">
+    Foto no Corpo / Manequim
+  </text>
+  <text x="300" y="510" text-anchor="middle" font-family="'Playfair Display', serif" font-size="18" font-style="italic" fill="#C49A45">
+    Foto Terciária do Modelo
+  </text>
+
+  <line x1="200" y1="540" x2="400" y2="540" stroke="#E9DDC9" stroke-width="1"/>
+
+  <text x="300" y="580" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="12" fill="#75675C">
+    Espaço reservado para visualização do caimento,
+  </text>
+  <text x="300" y="605" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="12" fill="#75675C">
+    comprimento e fluidez da peça.
+  </text>
+
+  <g transform="translate(300, 665)">
+    <rect x="-130" y="-18" width="260" height="36" rx="6" fill="#FAF7F2" stroke="#E9DDC9" stroke-width="1" />
+    <text x="0" y="5" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="11" font-weight="500" letter-spacing="1" fill="#332B25">
+      ✦ FOTOGRAFIA 3 DA GALERIA ✦
+    </text>
+  </g>
+</svg>

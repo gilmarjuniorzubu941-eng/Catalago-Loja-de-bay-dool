@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NURIÊ • Painel Administrativo da Proprietária</title>
+  <meta name="theme-color" content="#332B25">
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+  <!-- OVERLAY DE LOGIN / BLOQUEIO SE NÃO AUTENTICADA -->
+  <div id="authOverlay" class="admin-modal-backdrop" style="display: none; background: rgba(51, 43, 37, 0.95); z-index: 9999;">
+    <div class="admin-login-box">
+      <div style="margin-bottom: 1.2rem;">
+        <img src="assets/images/logo.svg" alt="NURIÊ" width="190">
+      </div>
+      <h3>Painel da Proprietária</h3>
+      <p>Digite a senha mestra para gerenciar o catálogo, fotografias e configurações da boutique.</p>
+
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label class="form-label" for="adminPasswordInput">Senha de Acesso</label>
+          <input type="password" id="adminPasswordInput" class="form-input" placeholder="Digite sua senha..." required>
+          <div id="loginErrorMsg" style="color: #9B2226; font-size: 0.78rem; margin-top: 0.4rem;"></div>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 0.8rem;">
+          Entrar no Painel
+        </button>
+
+        <p style="font-size: 0.75rem; color: #857569; margin-top: 1.2rem;">
+          Senha padrão inicial: <strong>nurie2026</strong>
+        </p>
+
+        <div style="margin-top: 1.5rem;">
+          <a href="index.html" style="font-size: 0.8rem; color: var(--color-gold); text-decoration: underline;">
+            ← Voltar para a Vitrine Pública
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CABEÇALHO DO PAINEL ADMIN -->
+  <header class="admin-header">
+    <div class="container admin-header-inner">
+      <div class="admin-brand">
+        <a href="index.html" title="Ir para a loja" style="display: flex; align-items: center; gap: 0.8rem;">
+          <img src="assets/images/logo-oficial.jpg" alt="NURIÊ" style="width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--color-gold); object-fit: cover;">
+          <div>
+            <span style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-ivory); letter-spacing: 2px; font-weight: 600; display: block; line-height: 1;">NURIÊ</span>
+            <span style="font-size: 0.6rem; color: var(--color-gold-light); letter-spacing: 1.5px; text-transform: uppercase;">BOUTIQUE</span>
+          </div>
+        </a>
+        <span class="admin-brand-tag">PAINEL DA PROPRIETÁRIA</span>
+      </div>
+
+      <div class="admin-nav-actions">
+        <a href="index.html" target="_blank" class="btn-view-store">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span>Ver Vitrine Pública</span>
+        </a>
+
+        <button id="btnLogout" class="btn-logout" title="Encerrar sessão">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>Sair</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL DO PAINEL -->
+  <main class="admin-main">
+    <div class="container">
+
+      <!-- CARDS DE MÉTRICAS RÁPIDAS -->
+      <section class="admin-metrics-grid">
+        <div class="metric-card">
+          <div class="metric-icon-wrap">🛍️</div>
+          <div class="metric-data">
+            <h3 id="metricTotalProducts">0</h3>
+            <p>Modelos Cadastrados</p>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon-wrap">✨</div>
+          <div class="metric-data">
+            <h3 id="metricTotalNew">0</h3>
+            <p>Em Lançamento</p>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon-wrap">💖</div>
+          <div class="metric-data">
+            <h3 id="metricTotalFeatured">0</h3>
+            <p>Mais Desejados</p>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon-wrap">🏷️</div>
+          <div class="metric-data">
+            <h3 id="metricTotalCategories">0</h3>
+            <p>Categorias Ativas</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- NAVEGAÇÃO DE ABAS -->
+      <nav class="admin-tabs-nav" aria-label="Abas do Painel">
+        <button class="admin-tab-btn active" data-tab="tabProducts">
+          <span>🛍️ Baby Dolls &amp; Produtos</span>
+        </button>
+        <button class="admin-tab-btn" data-tab="tabCategories">
+          <span>🏷️ Categorias</span>
+        </button>
+        <button class="admin-tab-btn" data-tab="tabSettings">
+          <span>⚙️ Configurações da Boutique</span>
+        </button>
+        <button class="admin-tab-btn" data-tab="tabBackup">
+          <span>💾 Backup &amp; Banco de Dados</span>
+        </button>
+      </nav>
+
+      <!-- ==============================================================
+           ABA 1: PRODUTOS / BABY DOLLS
+           ============================================================== -->
+      <div id="tabProducts" class="tab-panel active">
+        <div class="admin-section-header">
+          <div>
+            <h2>Modelos Cadastrados</h2>
+            <p>Gerencie seus baby dolls, envie fotografias reais, cadastre preços e disponibilidades.</p>
+          </div>
+          <div style="display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap;">
+            <button id="btnClearAllProducts" type="button" class="btn-secondary" style="border-color: #9B2226; color: #9B2226; font-size: 0.82rem; padding: 0.75rem 1.2rem;" title="Excluir todos os modelos de uma vez">
+              🗑️ Limpar Todos os Produtos
+            </button>
+            <button id="btnOpenAddProductModal" class="btn-primary">
+              + Novo Modelo
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-card-container">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th style="width: 80px;">Foto</th>
+                  <th>Modelo &amp; Código</th>
+                  <th>Categoria</th>
+                  <th>Preço</th>
+                  <th>Destaques</th>
+                  <th>Galeria</th>
+                  <th style="width: 100px;">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody">
+                <!-- Injetado via admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================================================
+           ABA 2: CATEGORIAS
+           ============================================================== -->
+      <div id="tabCategories" class="tab-panel">
+        <div class="admin-section-header">
+          <div>
+            <h2>Gerenciador de Categorias</h2>
+            <p>Crie novas seções para organizar os baby dolls e coleções da NURIÊ.</p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+          <!-- Lista de Categorias Atuais -->
+          <div class="admin-card-container" style="padding: 1.5rem;">
+            <h3 style="font-size: 1.15rem; margin-bottom: 1.2rem; color: var(--color-brown);">Categorias Ativas</h3>
+            <div id="categoriesListContainer">
+              <!-- Injetado via admin.js -->
+            </div>
+          </div>
+
+          <!-- Formulário para Adicionar Nova Categoria -->
+          <div class="admin-card-container" style="padding: 1.5rem;">
+            <h3 style="font-size: 1.15rem; margin-bottom: 1.2rem; color: var(--color-brown);">+ Adicionar Nova Categoria</h3>
+            <div class="form-group">
+              <label class="form-label" for="newCategoryName">Nome da Categoria</label>
+              <input type="text" id="newCategoryName" class="form-input" placeholder="Ex: Robes &amp; Kaftans, Cetim Puro...">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newCategoryDesc">Descrição Breve</label>
+              <textarea id="newCategoryDesc" class="form-input" rows="3" placeholder="Descrição do tipo de peça desta categoria..."></textarea>
+            </div>
+            <button id="btnAddCategory" class="btn-primary" style="width: 100%;">
+              Criar Categoria
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================================================
+           ABA 3: CONFIGURAÇÕES DA BOUTIQUE
+           ============================================================== -->
+      <div id="tabSettings" class="tab-panel">
+        <div class="admin-section-header">
+          <div>
+            <h2>Configurações da Loja &amp; Identidade</h2>
+            <p>Edite os textos do banner principal, contatos do WhatsApp, Instagram e segurança.</p>
+          </div>
+        </div>
+
+        <form id="settingsForm">
+          <div style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem;">
+            
+            <!-- Coluna 1: Banner e Textos -->
+            <div class="admin-card-container" style="padding: 2rem;">
+              <h3 style="font-size: 1.2rem; margin-bottom: 1.2rem; color: var(--color-brown);">Banner Principal da Home</h3>
+
+              <div class="form-group">
+                <label class="form-label" for="cfgBannerTitle">Título Principal do Banner</label>
+                <input type="text" id="cfgBannerTitle" class="form-input">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cfgBannerSubtitle">Subtítulo do Banner</label>
+                <input type="text" id="cfgBannerSubtitle" class="form-input">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cfgBannerBtnText">Texto do Botão de Ação</label>
+                <input type="text" id="cfgBannerBtnText" class="form-input">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Fotografia de Destaque do Banner</label>
+                <div id="cfgBannerImageDrop" class="image-upload-dropzone">
+                  <div class="upload-icon">📷</div>
+                  <p style="font-size: 0.85rem; font-weight: 600; color: var(--color-brown);">Clique para alterar a fotografia do banner</p>
+                  <p style="font-size: 0.75rem; color: #857569;">Dimensão ideal: 1000 × 1250 px (vertical editorial)</p>
+                  <input type="file" id="cfgBannerFileInput" accept="image/*" style="display: none;">
+                </div>
+                <div style="text-align: center; margin-top: 0.5rem;">
+                  <img id="cfgBannerPreview" src="assets/images/placeholder-banner.svg" alt="Preview Banner" style="max-height: 180px; margin: 0 auto; border-radius: 8px; border: 1px solid var(--color-beige);">
+                </div>
+              </div>
+
+              <h3 style="font-size: 1.2rem; margin: 2rem 0 1.2rem 0; color: var(--color-brown);">Seção "A Essência da NURIÊ"</h3>
+              
+              <div class="form-group">
+                <label class="form-label" for="cfgAboutTitle">Título Institucional</label>
+                <input type="text" id="cfgAboutTitle" class="form-input">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cfgAboutText">Texto da Apresentação</label>
+                <textarea id="cfgAboutText" class="form-input" rows="6"></textarea>
+              </div>
+            </div>
+
+            <!-- Coluna 2: WhatsApp, Instagram e Senha -->
+            <div style="display: flex; flex-direction: column; gap: 2rem;">
+              
+              <!-- Contatos e WhatsApp -->
+              <div class="admin-card-container" style="padding: 2rem;">
+                <h3 style="font-size: 1.2rem; margin-bottom: 1.2rem; color: var(--color-brown);">Integração WhatsApp &amp; Instagram</h3>
+
+                <div class="form-group">
+                  <label class="form-label" for="cfgWhatsapp">Número do WhatsApp (com DDI e DDD)</label>
+                  <input type="text" id="cfgWhatsapp" class="form-input" placeholder="Ex: 5511999999999">
+                  <span style="font-size: 0.72rem; color: #857569;">Apenas números com o 55 do Brasil na frente.</span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="cfgWhatsappDisplay">Telefone Formatado para Exibição</label>
+                  <input type="text" id="cfgWhatsappDisplay" class="form-input" placeholder="Ex: (11) 99999-9999">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="cfgInstagram">Link ou Usuário do Instagram</label>
+                  <input type="text" id="cfgInstagram" class="form-input" placeholder="Ex: https://www.instagram.com/nuriestore_ ou @nuriestore_">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="cfgWhatsappMessage">Mensagem Automática ao Consultar Peça</label>
+                  <textarea id="cfgWhatsappMessage" class="form-input" rows="4"></textarea>
+                  <span style="font-size: 0.72rem; color: #857569;">Variáveis: <code>{product_name}</code>, <code>{product_code}</code>, <code>{size}</code>, <code>{color}</code>.</span>
+                </div>
+              </div>
+
+              <!-- Segurança / Senha -->
+              <div class="admin-card-container" style="padding: 2rem;">
+                <h3 style="font-size: 1.2rem; margin-bottom: 1.2rem; color: var(--color-brown);">Segurança do Painel</h3>
+
+                <div class="form-group">
+                  <label class="form-label" for="cfgCurrentPassword">Senha Atual</label>
+                  <input type="password" id="cfgCurrentPassword" class="form-input" placeholder="Digite a senha atual...">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="cfgNewPassword">Nova Senha</label>
+                  <input type="password" id="cfgNewPassword" class="form-input" placeholder="Digite a nova senha desejada...">
+                </div>
+              </div>
+
+              <!-- Botão Salvar Todas as Configurações -->
+              <button type="submit" id="btnSaveSettings" class="btn-primary" style="width: 100%; padding: 1.2rem;">
+                Salvar Todas as Configurações
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- ==============================================================
+           ABA 4: BACKUP & BANCO DE DADOS
+           ============================================================== -->
+      <div id="tabBackup" class="tab-panel">
+        <div class="admin-section-header">
+          <div>
+            <h2>Backup &amp; Banco de Dados Permanente</h2>
+            <p>Todos os produtos e fotos ficam salvos no banco de dados local do seu navegador. Você pode baixar uma cópia de segurança a qualquer momento.</p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem;">
+          <!-- Exportar Backup -->
+          <div class="admin-card-container" style="padding: 2rem; text-align: center;">
+            <div style="font-size: 3rem; color: var(--color-gold); margin-bottom: 1rem;">📥</div>
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.6rem;">Exportar Backup Completo</h3>
+            <p style="font-size: 0.85rem; color: #857569; margin-bottom: 1.5rem;">
+              Baixe um arquivo <code>.json</code> contendo todos os modelos, fotos cadastradas, categorias e configurações da boutique.
+            </p>
+            <button id="btnExportBackup" class="btn-primary" style="width: 100%;">
+              Baixar Backup (.JSON)
+            </button>
+          </div>
+
+          <!-- Importar Backup -->
+          <div class="admin-card-container" style="padding: 2rem; text-align: center;">
+            <div style="font-size: 3rem; color: var(--color-brown); margin-bottom: 1rem;">📤</div>
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.6rem;">Restaurar Backup</h3>
+            <p style="font-size: 0.85rem; color: #857569; margin-bottom: 1.5rem;">
+              Carregue um arquivo <code>.json</code> de backup salvo anteriormente para restaurar todo o catálogo em qualquer computador.
+            </p>
+            <input type="file" id="importFileInput" accept=".json" style="display: none;">
+            <button id="btnImportBackup" class="btn-secondary" style="width: 100%;">
+              Selecionar Arquivo .JSON
+            </button>
+          </div>
+
+          <!-- Resetar para Padrão -->
+          <div class="admin-card-container" style="padding: 2rem; text-align: center;">
+            <div style="font-size: 3rem; color: #9B2226; margin-bottom: 1rem;">♻️</div>
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.6rem;">Restaurar Demonstração</h3>
+            <p style="font-size: 0.85rem; color: #857569; margin-bottom: 1.5rem;">
+              Restaura a estrutura original com os 6 modelos de teste e placeholders de alta costura da NURIÊ.
+            </p>
+            <button id="btnResetDefaults" class="btn-secondary" style="width: 100%; border-color: #9B2226; color: #9B2226;">
+              Restaurar Dados Originais
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==============================================================
+       MODAL DE CADASTRO / EDIÇÃO DE PRODUTO
+       ============================================================== -->
+  <div id="productModal" class="admin-modal-backdrop">
+    <div class="admin-modal-dialog">
+      <div class="admin-modal-header">
+        <h3 id="productModalTitle">Novo Baby Doll / Moda Íntima</h3>
+        <button id="btnCloseProductModal" class="modal-close-btn" aria-label="Fechar">&times;</button>
+      </div>
+
+      <form id="productForm" style="display: flex; flex-direction: column; height: 100%; overflow: hidden;">
+        <div class="admin-modal-body">
+          
+          <!-- Linha 1: Nome e Código -->
+          <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; margin-bottom: 1.2rem;">
+            <div>
+              <label class="form-label" for="prodName">Nome do Modelo *</label>
+              <input type="text" id="prodName" class="form-input" placeholder="Ex: Baby Doll Seda &amp; Renda Royale" required>
+            </div>
+            <div>
+              <label class="form-label" for="prodCode">Código de Referência</label>
+              <input type="text" id="prodCode" class="form-input" placeholder="Ex: NR-101">
+            </div>
+          </div>
+
+          <!-- Linha 2: Categoria, Preço e Preço De -->
+          <div style="display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 1rem; margin-bottom: 1.2rem;">
+            <div>
+              <label class="form-label" for="prodCategory">Categoria *</label>
+              <select id="prodCategory" class="form-input" required>
+                <!-- Preenchido via admin.js -->
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="prodPrice">Preço (R$)</label>
+              <input type="number" step="0.01" id="prodPrice" class="form-input" placeholder="Ex: 189.90">
+            </div>
+            <div>
+              <label class="form-label" for="prodOriginalPrice">Preço Original ("De")</label>
+              <input type="number" step="0.01" id="prodOriginalPrice" class="form-input" placeholder="Ex: 220.00">
+            </div>
+          </div>
+
+          <!-- Descrição -->
+          <div class="form-group">
+            <label class="form-label" for="prodDescription">Descrição, Tecido e Detalhes da Peça</label>
+            <textarea id="prodDescription" class="form-input" rows="3" placeholder="Descreva os materiais (seda, cetim, renda chantilly), caimento, alças reguláveis e sensações..."></textarea>
+          </div>
+
+          <!-- GERENCIADOR DE FOTOGRAFIAS REAIS POR ÂNGULO -->
+          <div class="form-group" style="background: #FAF7F2; border: 1px solid var(--color-beige); border-radius: var(--radius-sm); padding: 1.2rem;">
+            <label class="form-label" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+              <span>Fotografias da Mesma Roupa (Organizadas por Ângulo)</span>
+              <span style="font-size: 0.72rem; color: var(--color-gold-dark); font-weight: 600;">
+                Sem misturar imagens de peças diferentes
+              </span>
+            </label>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+              <!-- Foto 1: Frente -->
+              <div class="angle-upload-box" id="dropzoneFrente">
+                <span class="angle-badge-title">Foto 1: Frente da Roupa *</span>
+                <div class="angle-preview-frame" id="previewFrenteWrap" onclick="document.getElementById('fileInputFrente').click()">
+                  <img id="previewFrenteImg" src="" alt="Frente" style="display: none; width:100%; height:100%; object-fit:cover;">
+                  <div class="angle-empty-placeholder" id="placeholderFrente">
+                    <span style="font-size: 1.8rem; color: var(--color-gold);">👗</span>
+                    <p style="font-size: 0.78rem; font-weight: 600; color: #332B25; margin-top: 4px;">Frente da Roupa</p>
+                    <small style="font-size: 0.68rem; color: #857569;">Clique para enviar</small>
+                  </div>
+                </div>
+                <input type="file" id="fileInputFrente" accept="image/*" style="display: none;">
+                <button type="button" class="btn-change-angle-photo" onclick="document.getElementById('fileInputFrente').click()">+ Enviar Foto</button>
+              </div>
+
+              <!-- Foto 2: Costas -->
+              <div class="angle-upload-box" id="dropzoneCostas">
+                <span class="angle-badge-title">Foto 2: Costas da Mesma Roupa *</span>
+                <div class="angle-preview-frame" id="previewCostasWrap" onclick="document.getElementById('fileInputCostas').click()">
+                  <img id="previewCostasImg" src="" alt="Costas" style="display: none; width:100%; height:100%; object-fit:cover;">
+                  <div class="angle-empty-placeholder" id="placeholderCostas">
+                    <span style="font-size: 1.8rem; color: var(--color-gold);">🔄</span>
+                    <p style="font-size: 0.78rem; font-weight: 600; color: #332B25; margin-top: 4px;">Costas da Roupa</p>
+                    <small style="font-size: 0.68rem; color: #857569;">Clique para enviar</small>
+                  </div>
+                </div>
+                <input type="file" id="fileInputCostas" accept="image/*" style="display: none;">
+                <button type="button" class="btn-change-angle-photo" onclick="document.getElementById('fileInputCostas').click()">+ Enviar Foto</button>
+              </div>
+
+              <!-- Foto 3: Detalhes -->
+              <div class="angle-upload-box" id="dropzoneDetalhes">
+                <span class="angle-badge-title">Foto 3: Detalhes (Opcional)</span>
+                <div class="angle-preview-frame" id="previewDetalhesWrap" onclick="document.getElementById('fileInputDetalhes').click()">
+                  <img id="previewDetalhesImg" src="" alt="Detalhes" style="display: none; width:100%; height:100%; object-fit:cover;">
+                  <div class="angle-empty-placeholder" id="placeholderDetalhes">
+                    <span style="font-size: 1.8rem; color: var(--color-gold);">🔍</span>
+                    <p style="font-size: 0.78rem; font-weight: 600; color: #332B25; margin-top: 4px;">Detalhes / Renda</p>
+                    <small style="font-size: 0.68rem; color: #857569;">Clique para enviar</small>
+                  </div>
+                </div>
+                <input type="file" id="fileInputDetalhes" accept="image/*" style="display: none;">
+                <button type="button" class="btn-change-angle-photo" onclick="document.getElementById('fileInputDetalhes').click()">+ Enviar Foto</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CONTROLE DE TAMANHOS INDIVIDUAL (P, M, G, GG) -->
+          <div class="form-group" style="background: #FAF7F2; border: 1px solid var(--color-beige); border-radius: var(--radius-sm); padding: 1.2rem;">
+            <label class="form-label" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+              <span>Disponibilidade dos Tamanhos na Peça</span>
+              <span style="font-size: 0.72rem; color: var(--color-gold-dark); font-weight: 600;">
+                Tabela Oficial NURIÊ
+              </span>
+            </label>
+
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem;">
+              <!-- P -->
+              <div class="admin-size-stock-card">
+                <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.3rem;">
+                  <span style="font-size: 1.15rem; font-weight: 700; color: #332B25;">P</span>
+                  <small style="font-size: 0.72rem; color: #857569;">veste 36/38</small>
+                </div>
+                <label style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; cursor: pointer;">
+                  <input type="checkbox" id="sizeAvail_P" checked>
+                  <span id="label_sizeAvail_P" style="font-weight: 600; color: var(--color-whatsapp-dark);">Em Estoque</span>
+                </label>
+              </div>
+
+              <!-- M -->
+              <div class="admin-size-stock-card">
+                <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.3rem;">
+                  <span style="font-size: 1.15rem; font-weight: 700; color: #332B25;">M</span>
+                  <small style="font-size: 0.72rem; color: #857569;">veste 40/42</small>
+                </div>
+                <label style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; cursor: pointer;">
+                  <input type="checkbox" id="sizeAvail_M" checked>
+                  <span id="label_sizeAvail_M" style="font-weight: 600; color: var(--color-whatsapp-dark);">Em Estoque</span>
+                </label>
+              </div>
+
+              <!-- G -->
+              <div class="admin-size-stock-card">
+                <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.3rem;">
+                  <span style="font-size: 1.15rem; font-weight: 700; color: #332B25;">G</span>
+                  <small style="font-size: 0.72rem; color: #857569;">veste 44/46</small>
+                </div>
+                <label style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; cursor: pointer;">
+                  <input type="checkbox" id="sizeAvail_G" checked>
+                  <span id="label_sizeAvail_G" style="font-weight: 600; color: var(--color-whatsapp-dark);">Em Estoque</span>
+                </label>
+              </div>
+
+              <!-- GG -->
+              <div class="admin-size-stock-card">
+                <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.3rem;">
+                  <span style="font-size: 1.15rem; font-weight: 700; color: #332B25;">GG</span>
+                  <small style="font-size: 0.72rem; color: #857569;">veste 48/50</small>
+                </div>
+                <label style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; cursor: pointer;">
+                  <input type="checkbox" id="sizeAvail_GG" checked>
+                  <span id="label_sizeAvail_GG" style="font-weight: 600; color: var(--color-whatsapp-dark);">Em Estoque</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- SELEÇÃO DE CORES -->
+          <div class="form-group">
+            <label class="form-label">Cores Disponíveis</label>
+            
+            <div style="display: flex; gap: 0.6rem; align-items: center; margin-bottom: 0.8rem;">
+              <input type="color" id="colorPickerHex" value="#FAF7F2" style="width: 38px; height: 38px; padding: 0; border: 1px solid var(--color-beige); border-radius: 4px; cursor: pointer;">
+              <input type="text" id="colorNameInput" class="form-input" style="flex: 1; padding: 0.5rem 0.8rem; font-size: 0.82rem;" placeholder="Nome da Cor (ex: Rosa Champagne, Preto Cetim...)">
+              <button type="button" id="btnAddColor" class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.78rem;">
+                + Adicionar Cor
+              </button>
+            </div>
+
+            <!-- Tags das cores já adicionadas -->
+            <div id="colorTagsContainer" style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+              <!-- Tags de cores -->
+            </div>
+          </div>
+
+          <!-- SWITCHES DE DESTAQUE E VISIBILIDADE -->
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem;">
+            <div class="switch-group">
+              <div>
+                <div class="switch-label-title">Lançamento</div>
+                <div class="switch-label-sub">Selo "Novidade"</div>
+              </div>
+              <label class="switch-control">
+                <input type="checkbox" id="prodIsNew" checked>
+                <span class="slider-toggle"></span>
+              </label>
+            </div>
+
+            <div class="switch-group">
+              <div>
+                <div class="switch-label-title">Mais Desejado</div>
+                <div class="switch-label-sub">Destaque na Home</div>
+              </div>
+              <label class="switch-control">
+                <input type="checkbox" id="prodFeatured">
+                <span class="slider-toggle"></span>
+              </label>
+            </div>
+
+            <div class="switch-group">
+              <div>
+                <div class="switch-label-title">Em Estoque</div>
+                <div class="switch-label-sub">Disponível</div>
+              </div>
+              <label class="switch-control">
+                <input type="checkbox" id="prodInStock" checked>
+                <span class="slider-toggle"></span>
+              </label>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="admin-modal-footer">
+          <button type="button" id="btnCancelProductModal" class="btn-secondary">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar no Catálogo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONTAINER DE NOTIFICAÇÕES TOAST -->
+  <div id="adminToastContainer" class="admin-toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/db.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

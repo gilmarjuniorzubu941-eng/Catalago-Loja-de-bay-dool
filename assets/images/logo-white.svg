@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" width="100%" height="100%">
+  <defs>
+    <linearGradient id="goldLightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECC475" />
+      <stop offset="50%" stop-color="#FFF3D4" />
+      <stop offset="100%" stop-color="#C49A45" />
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(15, 12)">
+    <circle cx="36" cy="38" r="34" fill="none" stroke="url(#goldLightGrad)" stroke-width="1.2" opacity="0.6" stroke-dasharray="2 3"/>
+    <circle cx="36" cy="38" r="30" fill="rgba(255,255,255,0.08)" stroke="url(#goldLightGrad)" stroke-width="1.5"/>
+
+    <path d="M22 55 C22 45, 27 26, 31 22 C34 19, 39 23, 38 29 C37 36, 29 48, 29 53 C29 55, 33 55, 36 53" 
+          fill="none" stroke="url(#goldLightGrad)" stroke-width="2.5" stroke-linecap="round"/>
+    
+    <path d="M28 26 C36 34, 42 46, 45 52 C47 56, 50 54, 51 51 C52 46, 51 28, 51 23" 
+          fill="none" stroke="url(#goldLightGrad)" stroke-width="2.5" stroke-linecap="round"/>
+          
+    <path d="M20 25 C24 23, 29 23, 33 25" 
+          fill="none" stroke="url(#goldLightGrad)" stroke-width="1.8" stroke-linecap="round"/>
+          
+    <circle cx="36" cy="20" r="2.2" fill="url(#goldLightGrad)" />
+  </g>
+
+  <text x="105" y="54" 
+        font-family="'Playfair Display', 'Cormorant Garamond', 'Didot', 'Cinzel', serif" 
+        font-size="40" 
+        font-weight="600" 
+        letter-spacing="5" 
+        fill="#FAF7F2">NURIÊ</text>
+
+  <circle cx="236" cy="24" r="2" fill="url(#goldLightGrad)"/>
+
+  <line x1="106" y1="64" x2="330" y2="64" stroke="url(#goldLightGrad)" stroke-width="1" opacity="0.9"/>
+  <circle cx="218" cy="64" r="2" fill="url(#goldLightGrad)"/>
+
+  <text x="106" y="78" 
+        font-family="'Montserrat', 'Helvetica Neue', 'Arial', sans-serif" 
+        font-size="9.5" 
+        font-weight="400" 
+        letter-spacing="4.5" 
+        fill="#E9DDC9">BABY DOLLS &amp; MODA ÍNTIMA</text>
+</svg>

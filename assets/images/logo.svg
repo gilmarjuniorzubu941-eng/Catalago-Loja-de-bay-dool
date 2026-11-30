@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" width="100%" height="100%">
+  <defs>
+    <!-- Gradiente Dourado Champagne Luxo -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9E7728" />
+      <stop offset="25%" stop-color="#C49A45" />
+      <stop offset="50%" stop-color="#F2D898" />
+      <stop offset="75%" stop-color="#C49A45" />
+      <stop offset="100%" stop-color="#8A631E" />
+    </linearGradient>
+
+    <!-- Gradiente Marrom Elegante -->
+    <linearGradient id="darkBrownGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#332B25" />
+      <stop offset="100%" stop-color="#4A3F37" />
+    </linearGradient>
+
+    <!-- Sombra Suave -->
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#C49A45" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Grupo do Monograma "N" estilizado com fita de seda/cetim -->
+  <g transform="translate(15, 12)" filter="url(#softGlow)">
+    <!-- Círculo externo decorativo fino -->
+    <circle cx="36" cy="38" r="34" fill="none" stroke="url(#goldGrad)" stroke-width="1.2" opacity="0.6" stroke-dasharray="2 3"/>
+    <circle cx="36" cy="38" r="30" fill="#FAF7F2" stroke="url(#goldGrad)" stroke-width="1.5"/>
+
+    <!-- Silhueta estilizada da fita de cetim e curva do "N" -->
+    <path d="M22 55 C22 45, 27 26, 31 22 C34 19, 39 23, 38 29 C37 36, 29 48, 29 53 C29 55, 33 55, 36 53" 
+          fill="none" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round"/>
+    
+    <path d="M28 26 C36 34, 42 46, 45 52 C47 56, 50 54, 51 51 C52 46, 51 28, 51 23" 
+          fill="none" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round"/>
+          
+    <path d="M20 25 C24 23, 29 23, 33 25" 
+          fill="none" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round"/>
+          
+    <!-- Ponto ou detalhe central de joia/pérola -->
+    <circle cx="36" cy="20" r="2.2" fill="url(#goldGrad)" />
+  </g>
+
+  <!-- Tipografia NURIÊ -->
+  <text x="105" y="54" 
+        font-family="'Playfair Display', 'Cormorant Garamond', 'Didot', 'Cinzel', serif" 
+        font-size="40" 
+        font-weight="600" 
+        letter-spacing="5" 
+        fill="url(#darkBrownGrad)">NURIÊ</text>
+
+  <!-- Ponto de destaque no acento com brilho champagne -->
+  <circle cx="236" cy="24" r="2" fill="url(#goldGrad)"/>
+
+  <!-- Linha divisória ultra fina dourada -->
+  <line x1="106" y1="64" x2="330" y2="64" stroke="url(#goldGrad)" stroke-width="1" opacity="0.8"/>
+  <circle cx="218" cy="64" r="2" fill="url(#goldGrad)"/>
+
+  <!-- Subtítulo refinado -->
+  <text x="106" y="78" 
+        font-family="'Montserrat', 'Helvetica Neue', 'Arial', sans-serif" 
+        font-size="9.5" 
+        font-weight="400" 
+        letter-spacing="4.5" 
+        fill="#8A7A6E">BABY DOLLS &amp; MODA ÍNTIMA</text>
+</svg>

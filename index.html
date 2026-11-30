@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NURIÊ • Catálogo Digital de Luxo | Baby Dolls &amp; Moda Íntima</title>
+  <meta name="description" content="Conheça a boutique NURIÊ. Baby dolls sofisticados, conjuntos de seda e rendas finas criados para momentos especiais de conforto e elegância.">
+  <meta name="theme-color" content="#FAF7F2">
+
+  <!-- Favicon / Ícone de Marca -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Cabeçalho Principal -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Logo NURIÊ -->
+      <a href="#inicio" class="logo-brand" aria-label="NURIÊ Início">
+        <div class="header-brand-wrap">
+          <img src="assets/images/logo-oficial.jpg" alt="NURIÊ Moda Íntima" class="header-logo-img">
+          <div class="header-brand-text-block">
+            <span class="header-brand-text">NURIÊ</span>
+            <span class="header-brand-sub">SLEEPWEAR &amp; MODA ÍNTIMA</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="nav-desktop" aria-label="Navegação Principal">
+        <a href="#inicio" class="nav-link active">Início</a>
+        <a href="#lancamentos" class="nav-link">Coleção</a>
+        <a href="#catalogo" class="nav-link">Catálogo</a>
+        <a href="#sobre" class="nav-link">A Nuriê</a>
+        <a href="#contato" class="nav-link">Contato</a>
+      <a href="https://www.instagram.com/nuriestore_?hvrq=cTNobjJ4dnFlazhv&utm_source=qr" id="drawerInstagram" class="nav-link" target="_blank" style="display: flex; align-items: center; gap: 0.5rem; color: var(--color-brown-muted);">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span>Instagram @nuriestore_</span>
+      </a>
+      </nav>
+
+      <!-- Ações do Cabeçalho -->
+      <div class="header-actions">
+        <!-- Toggle Menu Mobile -->
+        <button class="menu-toggle" aria-label="Abrir Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu Mobile Drawer -->
+  <div class="drawer-overlay"></div>
+  <aside class="mobile-drawer" aria-label="Menu Mobile">
+    <button class="drawer-close" aria-label="Fechar Menu">&times;</button>
+    <div style="margin-bottom: 2rem;">
+      <img src="assets/images/logo.svg" alt="NURIÊ" width="180">
+    </div>
+    <nav class="nav-mobile">
+      <a href="#inicio" class="nav-link">Início</a>
+      <a href="#lancamentos" class="nav-link">Coleção</a>
+      <a href="#catalogo" class="nav-link">Catálogo Digital</a>
+      <a href="#sobre" class="nav-link">A Nuriê</a>
+      <a href="#contato" class="nav-link">Contato</a>
+      <a href="https://www.instagram.com/nuriestore_?hvrq=cTNobjJ4dnFlazhv&utm_source=qr" id="drawerInstagram" class="nav-link" target="_blank" style="display: flex; align-items: center; gap: 0.5rem; color: var(--color-brown-muted);">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span>Instagram @nuriestore_</span>
+      </a>
+      <a href="admin.html" class="nav-link" style="color: var(--color-gold); font-size: 0.9rem; margin-top: 1.5rem;">✦ Painel Administrativo</a>
+    </nav>
+  </aside>
+
+  <!-- BANNER PRINCIPAL (HERO) -->
+  <section id="inicio" class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="gem-dot"></span> Coleção Sleepwear &amp; Lingerie
+        </div>
+        <h1 class="hero-title" id="heroTitle">
+          Sua beleza merece momentos <em>especiais</em>.
+        </h1>
+        <p class="hero-subtitle" id="heroSubtitle">
+          Conforto, delicadeza e elegância em cada detalhe.
+        </p>
+        <div class="hero-actions">
+          <a href="#catalogo" id="heroBtn" class="btn-primary">
+            Conheça nossa coleção
+          </a>
+          <a href="#sobre" class="btn-secondary">
+            Nossa Essência
+          </a>
+        </div>
+
+        <!-- Badges de Diferenciais -->
+        <div class="hero-badges">
+          <div class="hero-badge-item">
+            <div class="hero-badge-icon">✦</div>
+            <div class="hero-badge-text">
+              <h4>Toque Sedoso</h4>
+              <p>Cetim e tecidos nobres</p>
+            </div>
+          </div>
+          <div class="hero-badge-item">
+            <div class="hero-badge-icon">❦</div>
+            <div class="hero-badge-text">
+              <h4>Rendas Finas</h4>
+              <p>Acabamentos delicados</p>
+            </div>
+          </div>
+          <div class="hero-badge-item">
+            <div class="hero-badge-icon">◈</div>
+            <div class="hero-badge-text">
+              <h4>Modelagem Real</h4>
+              <p>Caimento e liberdade</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logo Oficial NURIÊ em Movimento no Banner Principal -->
+      <div class="hero-media">
+        <div class="hero-logo-showcase" id="heroLogoShowcase">
+          <!-- Anéis orbitais dourados com rotação suave contínua -->
+          <div class="logo-orbit-ring logo-orbit-ring-outer"></div>
+          <div class="logo-orbit-ring logo-orbit-ring-inner"></div>
+
+          <!-- Luz / Aura dourada radiante de fundo -->
+          <div class="logo-aura-glow"></div>
+
+          <!-- Medalhão Central com a Logo Oficial e Shimmer de Luz -->
+          <div class="hero-logo-medallion">
+            <!-- Reflexo Champagne Dinâmico em Movimento -->
+            <div class="logo-shimmer-sweep"></div>
+            
+            <!-- Imagem da Logo Oficial com efeito de respiração e flutuação -->
+            <img src="assets/images/logo-oficial.jpg" alt="Logo Oficial NURIÊ" class="hero-official-logo">
+          </div>
+
+          <!-- Partículas cintilantes douradas flutuantes (✦) -->
+          <span class="sparkle-particle sparkle-1">✦</span>
+          <span class="sparkle-particle sparkle-2">❦</span>
+          <span class="sparkle-particle sparkle-3">✦</span>
+          <span class="sparkle-particle sparkle-4">✧</span>
+
+          <!-- Tag Flutuante da Boutique -->
+          <div class="hero-floating-tag">
+            <div class="tag-icon">✦</div>
+            <div class="tag-info">
+              <h5>Boutique NURIÊ</h5>
+              <p>Exclusividade &amp; Charme</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO DE LANÇAMENTOS -->
+  <section id="lancamentos" class="section bg-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Novas Criações</span>
+        <h2 class="section-title">Lançamentos Exclusivos</h2>
+        <div class="section-divider">
+          <span class="line"></span>
+          <span class="dot"></span>
+          <span class="line"></span>
+        </div>
+        <p class="section-desc">
+          Conheça as novidades que acabaram de chegar ao nosso ateliê, criadas para despertar sua confiança e bem-estar.
+        </p>
+      </div>
+
+      <!-- Grid de Lançamentos -->
+      <div id="lancamentosGrid" class="products-grid">
+        <!-- Injetado dinamicamente via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO DE PRODUTOS MAIS DESEJADOS -->
+  <section id="destaques" class="section bg-ivory">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Best Sellers</span>
+        <h2 class="section-title">Os Mais Desejados</h2>
+        <div class="section-divider">
+          <span class="line"></span>
+          <span class="dot"></span>
+          <span class="line"></span>
+        </div>
+        <p class="section-desc">
+          Os modelos favoritos de nossas clientes. Peças que combinam sofisticação irresistível e toque envolvente.
+        </p>
+      </div>
+
+      <!-- Grid de Mais Desejados -->
+      <div id="destaquesGrid" class="products-grid">
+        <!-- Injetado dinamicamente via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO DIGITAL COMPLETO -->
+  <section id="catalogo" class="section bg-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Vitrine Completa</span>
+        <h2 class="section-title">Catálogo Digital NURIÊ</h2>
+        <div class="section-divider">
+          <span class="line"></span>
+          <span class="dot"></span>
+          <span class="line"></span>
+        </div>
+        <p class="section-desc">
+          Explore todos os nossos baby dolls, conjuntos e peças íntimas. Selecione seu modelo e consulte disponibilidade diretamente pelo WhatsApp.
+        </p>
+      </div>
+
+      <!-- Barra de Ferramentas do Catálogo (Filtros, Busca e Ordenação) -->
+      <div class="catalog-toolbar">
+        <div class="toolbar-top">
+          <!-- Campo de Busca em Tempo Real -->
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="catalogSearchInput" placeholder="Buscar por modelo, código ou detalhe...">
+          </div>
+
+          <!-- Controles de Contagem e Ordenação -->
+          <div class="toolbar-controls">
+            <span class="items-counter" id="catalogCounter">Carregando catálogo...</span>
+            <select class="sort-select" id="catalogSortSelect" aria-label="Ordenar produtos">
+              <option value="newest">Mais Recentes</option>
+              <option value="price-asc">Menor Preço</option>
+              <option value="price-desc">Maior Preço</option>
+              <option value="name-asc">Nome (A - Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Filtros por Categorias (Pílulas) -->
+        <div class="categories-filter-nav" id="catalogCategoriesNav">
+          <!-- Categorias geradas dinamicamente: Todos, Baby dolls, Conjuntos, Lançamentos, Promoções... -->
+        </div>
+      </div>
+
+      <!-- Grid Principal do Catálogo -->
+      <div id="catalogGrid" class="products-grid">
+        <!-- Injetado via app.js -->
+      </div>
+
+      <!-- Estado Vazio (quando não houver resultados na busca) -->
+      <div id="catalogEmptyState" class="empty-catalog-state" style="display: none;">
+        <div class="empty-icon">✦</div>
+        <h3>Nenhum modelo encontrado</h3>
+        <p>Não encontramos nenhum baby doll correspondente aos filtros selecionados. Tente buscar por outro termo ou categoria.</p>
+        <button class="btn-secondary" onclick="document.getElementById('catalogSearchInput').value=''; document.querySelector('.category-pill-btn').click();">
+          Ver todos os modelos
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- APRESENTAÇÃO DA MARCA NURIÊ -->
+  <section id="sobre" class="section about-section">
+    <div class="container about-grid">
+      <div class="about-media">
+        <div class="about-card-box">
+          <div class="about-brand-seal">
+            <svg width="45" height="45" viewBox="0 0 420 100">
+              <use href="assets/images/logo.svg#goldGrad"></use>
+            </svg>
+            <span style="font-family: var(--font-serif); font-size: 2.2rem; color: var(--color-gold); font-weight: 700;">N</span>
+          </div>
+          <blockquote class="about-quote">
+            "A verdadeira elegância começa quando você está em paz e confortável consigo mesma."
+          </blockquote>
+          <div class="about-author">Ateliê NURIÊ • Moda Íntima</div>
+        </div>
+      </div>
+
+      <div class="about-text-content">
+        <span class="section-eyebrow">Sobre a Marca</span>
+        <h2 id="aboutTitle">A Essência da NURIÊ</h2>
+        <div class="about-description" id="aboutDescription">
+          A NURIÊ nasceu da paixão por transformar a intimidade feminina em um momento de puro encanto, autoestima e relaxamento.
+          
+          Especializada em baby dolls e moda íntima de luxo, nossa boutique seleciona criteriosamente tecidos nobres com toque sedoso, rendas finas e modelagens que abraçam as curvas femininas com leveza impecável.
+          
+          Cada detalhe é pensado para proporcionar uma experiência que transcende o vestir — é o abraço acolhedor de uma peça feita para você se sentir deslumbrante, confiante e confortável.
+        </div>
+
+        <div class="brand-pillars">
+          <div class="pillar-item">
+            <div class="pillar-icon">❦</div>
+            <div class="pillar-info">
+              <h4>Design Autoral</h4>
+              <p>Modelagens pensadas para o corpo feminino.</p>
+            </div>
+          </div>
+          <div class="pillar-item">
+            <div class="pillar-icon">✦</div>
+            <div class="pillar-info">
+              <h4>Acabamento Boutique</h4>
+              <p>Rendas suaves que não pinicam a pele.</p>
+            </div>
+          </div>
+          <div class="pillar-item">
+            <div class="pillar-icon">◈</div>
+            <div class="pillar-info">
+              <h4>Tecidos Nobres</h4>
+              <p>Toque de seda, cetim premium e algodão pima.</p>
+            </div>
+          </div>
+          <div class="pillar-item">
+            <div class="pillar-icon">♥</div>
+            <div class="pillar-info">
+              <h4>Atendimento Humano</h4>
+              <p>Consultoria acolhedora pelo WhatsApp.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ DA BOUTIQUE -->
+  <footer id="contato" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1.2rem;">
+            <img src="assets/images/logo-oficial.jpg" alt="NURIÊ" style="width: 58px; height: 58px; border-radius: 50%; border: 1.5px solid var(--color-gold); object-fit: cover;">
+            <div>
+              <span style="font-family: var(--font-serif); font-size: 1.8rem; color: var(--color-ivory); letter-spacing: 2px; font-weight: 600; display: block; line-height: 1;">NURIÊ</span>
+              <span style="font-size: 0.65rem; color: var(--color-gold-light); letter-spacing: 2px; text-transform: uppercase;">BOUTIQUE ÍNTIMA &amp; SLEEPWEAR</span>
+            </div>
+          </div>
+          <p>
+            Boutique especializada em baby dolls de luxo e sleepwear refinado. Beleza, conforto e delicadeza em cada momento especial.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul class="footer-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#lancamentos">Lançamentos</a></li>
+            <li><a href="#destaques">Mais Desejados</a></li>
+            <li><a href="#catalogo">Catálogo Completo</a></li>
+            <li><a href="#sobre">A Nuriê</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Categorias</h4>
+          <ul class="footer-links">
+            <li><a href="#catalogo">Baby Dolls</a></li>
+            <li><a href="#catalogo">Conjuntos Sleepwear</a></li>
+            <li><a href="#catalogo">Linha Cetim &amp; Renda</a></li>
+            <li><a href="#catalogo">Robes &amp; Acessórios</a></li>
+            <li><a href="#catalogo">Promoções</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Atendimento</h4>
+          <div class="footer-contact-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+            </svg>
+            <a href="#" id="footerPhone">(11) 99999-9999</a>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <a href="https://www.instagram.com/nuriestore_?hvrq=cTNobjJ4dnFlazhv&utm_source=qr" id="footerInstagram" target="_blank">@nuriestore_</a>
+          </div>
+          <p style="font-size: 0.78rem; color: #857569; margin-top: 1rem;">
+            Atendimento exclusivo para pedidos, dúvidas e encomendas personalizadas.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; <span id="footerYear">2026</span> NURIÊ Moda Íntima Feminina. Todos os direitos reservados.
+        </div>
+        <div>
+          <a href="#" id="btnFooterAdminLogin">Acesso Administrativo (Proprietária)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE DETALHES DO PRODUTO (PÁGINA DO PRODUTO) -->
+  <div id="productModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Fechar detalhes">&times;</button>
+      
+      <div class="product-modal-grid">
+        <!-- Galeria de Fotos -->
+        <div class="modal-gallery">
+          <div class="modal-main-image-wrap">
+            <img id="modalMainImage" class="modal-main-image" src="assets/images/placeholder-product.svg" alt="Fotografia do Modelo">
+          </div>
+          <div id="modalThumbnails" class="modal-thumbnails">
+            <!-- Miniaturas injetadas via JS -->
+          </div>
+        </div>
+
+        <!-- Informações e Seletores -->
+        <div class="modal-info">
+          <div class="modal-category-code">
+            <span class="modal-category" id="modalCategory">Baby dolls</span>
+            <span class="modal-code" id="modalCode">NR-101</span>
+          </div>
+
+          <h2 class="modal-title" id="modalTitle">Nome do Modelo</h2>
+
+          <div class="modal-price-box">
+            <span class="modal-price" id="modalPrice">R$ 189,90</span>
+            <span class="modal-originalPrice" id="modalOriginalPrice" style="display: none;">R$ 229,90</span>
+            <div class="modal-stock-status" id="modalStockStatus">
+              <span class="status-dot"></span> Em estoque
+            </div>
+          </div>
+
+          <p class="modal-description" id="modalDescription">
+            Descrição completa do modelo, tecidos, toque sedoso e acabamentos.
+          </p>
+
+          <!-- Seletor de Tamanhos Interativo -->
+          <div class="selector-group">
+            <div class="selector-label">
+              <span>Selecione o Tamanho:</span>
+              <span class="selected-value-hint" id="modalSelectedSizeHint">P</span>
+            </div>
+            <div class="size-selector-options" id="modalSizeOptions">
+              <!-- Botões P, M, G, GG... -->
+            </div>
+          </div>
+
+          <!-- Seletor de Cores Interativo -->
+          <div class="selector-group">
+            <div class="selector-label">
+              <span>Selecione a Cor:</span>
+              <span class="selected-value-hint" id="modalSelectedColorHint">Branco Pérola</span>
+            </div>
+            <div class="color-selector-options" id="modalColorOptions">
+              <!-- Botões de cores com amostra -->
+            </div>
+          </div>
+
+          <!-- Ação WhatsApp -->
+          <div class="modal-actions">
+            <a href="#" id="btnModalWhatsapp" class="btn-whatsapp-order">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+              </svg>
+              <span>Consultar &amp; Fazer Pedido</span>
+            </a>
+          </div>
+
+          <div class="modal-guarantees">
+            <div class="guarantee-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <span>Garantia de Qualidade NURIÊ</span>
+            </div>
+            <div class="guarantee-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>Envio Seguro &amp; Discreto</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE LOGIN RÁPIDO DO ADMIN -->
+  <div id="adminLoginModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="admin-login-box">
+      <button class="modal-close-btn" id="btnCloseAdminLogin" aria-label="Fechar login">&times;</button>
+      <div style="margin-bottom: 1rem;">
+        <span style="font-size: 2.2rem; color: var(--color-gold);">❦</span>
+      </div>
+      <h3>Painel da Proprietária</h3>
+      <p>Área restrita para gestão de produtos, fotos e configurações da NURIÊ.</p>
+
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label class="form-label" for="adminPasswordInput">Senha de Acesso</label>
+          <input type="password" id="adminPasswordInput" class="form-input" placeholder="Digite sua senha..." required>
+          <div id="adminLoginError" style="color: #9B2226; font-size: 0.78rem; margin-top: 0.5rem;"></div>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">
+          Acessar Painel
+        </button>
+
+        <p style="font-size: 0.72rem; color: #857569; margin-top: 1.2rem;">
+          Senha padrão inicial: <strong>nurie2026</strong> (pode ser alterada nas configurações).
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- BOTÃO FLUTUANTE DO WHATSAPP (REMOVIDO A PEDIDO) -->
+  <!--
+  <div class="whatsapp-float-widget">
+    <a href="#" id="whatsappFloatBtn" class="whatsapp-float-btn" title="Falar com a NURIÊ pelo WhatsApp" aria-label="WhatsApp">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+      </svg>
+    </a>
+  </div>
+  -->
+
+  <!-- LIGHTBOX / ZOOM MODAL DE IMAGENS EM TELA CHEIA -->
+  <div id="imageLightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Visualizador Ampliado">
+    <button class="lightbox-close-btn" id="lightboxCloseBtn" aria-label="Fechar ampliação">&times;</button>
+    <button class="lightbox-arrow-btn prev" id="lightboxPrevBtn" aria-label="Foto anterior">&#10094;</button>
+    <button class="lightbox-arrow-btn next" id="lightboxNextBtn" aria-label="Próxima foto">&#10095;</button>
+
+    <div class="lightbox-content-wrap">
+      <img id="lightboxImage" class="lightbox-image" src="" alt="Ampliação do Produto">
+      <div class="lightbox-caption-bar">
+        <span class="lightbox-caption-title" id="lightboxTitle">Nome do Modelo</span>
+        <span class="lightbox-caption-badge" id="lightboxAngleBadge">Frente</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
