@@ -573,8 +573,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         <div class="product-card-actions">
           <button class="btn-card-details" type="button">Ver Detalhes</button>
           <button class="btn-card-whatsapp" type="button">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
             </svg>
             Comprar
           </button>
@@ -686,20 +688,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
     });
 
-    // Botão de compra direta pelo WhatsApp
+    // Botão Comprar: abre os detalhes da peça (sem abrir o WhatsApp)
     btnWhats.addEventListener('click', (e) => {
       e.stopPropagation();
-
-      // Validação: Cliente DEVE selecionar um tamanho
-      if (!selectedCardSize) {
-        sizeBlock.classList.remove('size-required-pulse');
-        void sizeBlock.offsetWidth; // trigger reflow
-        sizeBlock.classList.add('size-required-pulse');
-        sizeHint.innerHTML = `<strong style="color: #9B2226;">⚠️ Escolha seu tamanho</strong>`;
-        return;
-      }
-
-      openWhatsAppWithDetails(product, selectedCardSize);
+      openProductModal(product, selectedCardSize);
     });
 
     return card;
@@ -720,9 +712,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   /**
    * Abre o Modal Detalhado do Produto
    */
-  function openProductModal(product) {
+  function openProductModal(product, initialSize = null) {
     state.selectedProduct = product;
-    state.selectedSize = null; // Cliente seleciona explicitamente
+    state.selectedSize = (initialSize && initialSize.available) ? initialSize : null;
     state.selectedColor = (product.colors && product.colors.length > 0) ? product.colors[0] : null;
 
     // Categoria
@@ -761,7 +753,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderModalGalleryAngles(product);
 
     // Seletores de Tamanho com Veste e Esgotado
-    renderModalSizes(product);
+    renderModalSizes(product, initialSize);
 
     // Seletores de Cores
     renderModalColors(product.colors);
@@ -836,19 +828,26 @@ document.addEventListener('DOMContentLoaded', async () => {
   /**
    * Renderiza opções de tamanhos com 'veste' e controle de indisponível no modal
    */
-  function renderModalSizes(product) {
+  function renderModalSizes(product, initialSize = null) {
     const sizes = getProductSizes(product);
     elements.modalSizeOptions.innerHTML = '';
-    elements.modalSelectedSizeHint.textContent = 'Selecione um tamanho';
-    elements.modalSelectedSizeHint.style.color = 'var(--color-brown-muted)';
-    state.selectedSize = null;
+    
+    if (initialSize && initialSize.available) {
+      state.selectedSize = initialSize;
+      elements.modalSelectedSizeHint.innerHTML = `<span style="color: var(--color-gold-dark); font-weight:600;">Tam ${initialSize.code} (veste ${initialSize.label})</span>`;
+    } else {
+      elements.modalSelectedSizeHint.textContent = 'Selecione um tamanho';
+      elements.modalSelectedSizeHint.style.color = 'var(--color-brown-muted)';
+      state.selectedSize = null;
+    }
 
     sizes.forEach(sz => {
       const btn = document.createElement('button');
       btn.type = 'button';
       
       if (sz.available) {
-        btn.className = 'size-option-btn';
+        const isSelected = initialSize && initialSize.code === sz.code;
+        btn.className = `size-option-btn ${isSelected ? 'selected' : ''}`;
         btn.innerHTML = `<strong>${sz.code}</strong> <small style="display:block; font-size:0.68rem; opacity:0.8;">veste ${sz.label}</small>`;
         btn.addEventListener('click', () => {
           state.selectedSize = sz;
