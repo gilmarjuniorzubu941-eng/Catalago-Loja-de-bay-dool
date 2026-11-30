@@ -222,23 +222,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       elements.aboutDescription.textContent = state.settings.aboutText;
     }
 
-    // WhatsApp Geral
-    const whatsappNum = (state.settings.whatsapp || '5511999999999').replace(/\D/g, '');
-    const generalMsg = encodeURIComponent(state.settings.whatsappGeneralMessage || 'Olá, Nuriê! ✨ Vim através do catálogo e gostaria de tirar dúvidas.');
-    const whatsappUrl = `https://wa.me/${whatsappNum}?text=${generalMsg}`;
-
-    if (elements.btnHeaderWhatsapp) {
-      elements.btnHeaderWhatsapp.href = whatsappUrl;
-      elements.btnHeaderWhatsapp.target = '_blank';
-    }
-    if (elements.whatsappFloatBtn) {
-      elements.whatsappFloatBtn.href = whatsappUrl;
-      elements.whatsappFloatBtn.target = '_blank';
-    }
-    if (elements.footerPhone) {
-      elements.footerPhone.textContent = state.settings.whatsappDisplay || formatPhoneDisplay(whatsappNum);
-      elements.footerPhone.href = whatsappUrl;
-    }
+    // WhatsApp Geral (Desativado a pedido: catálogo sem links externos)
+    const whatsappNum = (state.settings.whatsapp || '').replace(/\D/g, '');
 
     // Instagram
     if (elements.footerInstagram && state.settings.instagram) {
@@ -698,18 +683,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   /**
-   * Dispara abertura do WhatsApp com o modelo e o tamanho especificado
-   */
-  function openWhatsAppWithDetails(product, selectedSizeObj) {
-    const whatsappNum = (state.settings?.whatsapp || '5511999999999').replace(/\D/g, '');
-    const sizeText = selectedSizeObj ? `${selectedSizeObj.code} (veste ${selectedSizeObj.label})` : 'P';
-
-    const text = `Olá, NURIÊ! ✨ Vi o baby doll *${product.name}* (Cód: *${product.code || 'N/A'}*) no catálogo digital e gostaria de fazer o pedido no tamanho *${sizeText}*.\nVocês têm disponível para pronta entrega?`;
-    const url = `https://wa.me/${whatsappNum}?text=${encodeURIComponent(text)}`;
-    window.open(url, '_blank');
-  }
-
-  /**
    * Abre o Modal Detalhado do Produto
    */
   function openProductModal(product, initialSize = null) {
@@ -902,43 +875,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   /**
-   * Atualiza o link do WhatsApp no modal de produto com os valores selecionados
+   * Atualização de ações do modal (sem links externos de WhatsApp)
    */
   function updateModalWhatsappButton() {
-    if (!state.selectedProduct || !elements.btnModalWhatsapp) return;
-
-    const prod = state.selectedProduct;
-    const whatsappNum = (state.settings?.whatsapp || '5511999999999').replace(/\D/g, '');
-
-    elements.btnModalWhatsapp.onclick = (e) => {
-      if (!state.selectedSize) {
-        e.preventDefault();
-        const sizeBox = elements.modalSizeOptions.parentElement;
-        sizeBox.classList.remove('size-required-pulse');
-        void sizeBox.offsetWidth;
-        sizeBox.classList.add('size-required-pulse');
-        elements.modalSelectedSizeHint.innerHTML = `<strong style="color: #9B2226;">⚠️ Escolha seu tamanho</strong>`;
-        return false;
-      }
-
-      const sizeDesc = `${state.selectedSize.code} (veste ${state.selectedSize.label})`;
-      const text = `Olá, NURIÊ! ✨ Vi o baby doll *${prod.name}* (Cód: *${prod.code || 'N/A'}*) no catálogo e gostaria de fazer o pedido no tamanho *${sizeDesc}*.\nVocês têm disponível para entrega?`;
-      elements.btnModalWhatsapp.href = `https://wa.me/${whatsappNum}?text=${encodeURIComponent(text)}`;
-      return true;
-    };
+    // Desativado: catálogo exclusivamente para exibição de detalhes e fotos
   }
 
   /**
-   * Abre o WhatsApp direto a partir do Card do produto
+   * Visualização de produto
    */
   function openWhatsAppForProduct(product) {
-    const whatsappNum = (state.settings?.whatsapp || '5511999999999').replace(/\D/g, '');
-    const firstSize = (product.sizes && product.sizes.length > 0) ? product.sizes[0] : 'Único';
-    const firstColor = (product.colors && product.colors.length > 0) ? product.colors[0].name : 'Padrão';
-
-    const text = `Olá, Nuriê! ✨ Gostaria de consultar a disponibilidade do modelo: *${product.name}* (Cód: *${product.code || 'N/A'}*).\nVocê tem disponibilidade no tamanho *${firstSize}* / cor *${firstColor}*?`;
-    const url = `https://wa.me/${whatsappNum}?text=${encodeURIComponent(text)}`;
-    window.open(url, '_blank');
+    openProductModal(product);
   }
 
   /**
