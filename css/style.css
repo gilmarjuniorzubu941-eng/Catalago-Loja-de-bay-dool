@@ -134,59 +134,162 @@ button, input, select, textarea {
   justify-content: space-between;
 }
 
+/* Logo NURIÊ - Medalhão de Alta Joalheria / Boutique */
 .logo-brand {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
   line-height: 1;
   transition: transform var(--transition-smooth);
 }
 
-.logo-brand:hover {
-  transform: scale(1.02);
-}
-
-.header-brand-wrap {
+.header-medallion-container {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  user-select: none;
 }
 
-.header-logo-img {
-  width: 52px;
-  height: 52px;
+.header-medallion-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 76px;
+  height: 76px;
   border-radius: 50%;
+  border: 1px dashed rgba(196, 154, 69, 0.42);
+  pointer-events: none;
+  animation: orbitRotate 40s linear infinite;
+}
+
+.header-medallion-aura {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 68px;
+  height: 68px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(230, 198, 126, 0.45) 0%, rgba(196, 154, 69, 0.15) 60%, transparent 75%);
+  filter: blur(5px);
+  opacity: 0.85;
+  pointer-events: none;
+  transition: opacity var(--transition-smooth), transform var(--transition-smooth);
+}
+
+.header-medallion-disc {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #FAF7F2;
+  border: 2.5px solid rgba(196, 154, 69, 0.78);
+  box-shadow: 
+    0 4px 18px rgba(51, 43, 37, 0.12),
+    0 2px 8px rgba(196, 154, 69, 0.28),
+    0 0 0 3px rgba(255, 255, 255, 0.95),
+    0 0 0 4.5px rgba(196, 154, 69, 0.32);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-lux), box-shadow var(--transition-lux);
+}
+
+.header-medallion-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.5) 45%, rgba(230, 198, 126, 0.35) 55%, transparent 80%);
+  transform: translateX(-150%);
+  pointer-events: none;
+  transition: transform 0.8s ease;
+  z-index: 2;
+}
+
+.header-medallion-img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border: 1.5px solid var(--color-gold);
-  box-shadow: 0 4px 12px rgba(196, 154, 69, 0.25);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  display: block;
+  border-radius: 50%;
+  transition: transform var(--transition-lux);
 }
 
-.logo-brand:hover .header-logo-img {
-  transform: scale(1.06) rotate(3deg);
-  box-shadow: 0 6px 16px rgba(196, 154, 69, 0.4);
+/* Efeitos Hover no Medalhão */
+.logo-brand:hover .header-medallion-disc {
+  transform: scale(1.05) rotate(-1deg);
+  box-shadow: 
+    0 8px 25px rgba(51, 43, 37, 0.18),
+    0 4px 15px rgba(196, 154, 69, 0.45),
+    0 0 0 3px rgba(255, 255, 255, 1),
+    0 0 0 5.5px rgba(196, 154, 69, 0.5);
 }
 
-.header-brand-text-block {
+.logo-brand:hover .header-medallion-aura {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+.logo-brand:hover .header-medallion-shimmer {
+  transform: translateX(150%);
+}
+
+.logo-brand:hover .header-medallion-img {
+  transform: scale(1.04);
+}
+
+/* Suporte para Drawer Mobile */
+.drawer-brand-section {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2.2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(233, 221, 201, 0.5);
 }
 
-.header-brand-text {
+.drawer-medallion {
+  width: 82px;
+  height: 82px;
+  margin-bottom: 0.9rem;
+}
+
+.drawer-medallion .header-medallion-disc {
+  width: 74px;
+  height: 74px;
+}
+
+.drawer-medallion .header-medallion-orbit {
+  width: 92px;
+  height: 92px;
+}
+
+.drawer-medallion .header-medallion-aura {
+  width: 82px;
+  height: 82px;
+}
+
+.drawer-brand-title {
   font-family: var(--font-serif);
-  font-size: 1.65rem;
+  font-size: 1.55rem;
   font-weight: 600;
-  letter-spacing: 2.5px;
+  letter-spacing: 3px;
   color: var(--color-brown);
   line-height: 1;
 }
 
-.header-brand-sub {
+.drawer-brand-subtitle {
   font-family: var(--font-sans);
   font-size: 0.58rem;
   letter-spacing: 2.5px;
   color: var(--color-gold-dark);
   font-weight: 500;
   text-transform: uppercase;
-  margin-top: 2px;
+  margin-top: 5px;
 }
 
 /* Menu Desktop */
@@ -2063,6 +2166,18 @@ button, input, select, textarea {
 }
 
 @media (max-width: 640px) {
+  .header-medallion-container {
+    width: 54px;
+    height: 54px;
+  }
+  .header-medallion-disc {
+    width: 50px;
+    height: 50px;
+  }
+  .header-medallion-orbit {
+    width: 62px;
+    height: 62px;
+  }
   .hero-title {
     font-size: 2.1rem;
   }
